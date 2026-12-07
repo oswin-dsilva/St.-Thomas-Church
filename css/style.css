@@ -123,7 +123,11 @@ p{line-height:1.8;}
 
 /* ABOUT */
 
-.about{background:#faf8f4;}
+.about{
+    background:#faf8f4;
+    min-height:100vh;
+    min-height:100svh;
+}
 
 .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;}
 
@@ -151,7 +155,11 @@ p{line-height:1.8;}
 
 /* CURRENT PRIESTS */
 
-.gallery{background:#fff;}
+.gallery{
+    background:#fff;
+    min-height:100vh;
+    min-height:100svh;
+}
 
 .gallery-grid{
     display:grid;
@@ -204,7 +212,11 @@ p{line-height:1.8;}
 
 /* MINISTRIES */
 
-.reviews{background:#f6f2ea;}
+.reviews{
+    background:#f6f2ea;
+    min-height:100vh;
+    min-height:100svh;
+}
 
 .review-wrapper{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center;}
 
@@ -223,7 +235,11 @@ p{line-height:1.8;}
 
 /* SUVARTA */
 
-.suvarta{background:#faf8f4;}
+.suvarta{
+    background:#faf8f4;
+    min-height:100vh;
+    min-height:100svh;
+}
 
 .suvarta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center;gap:30px;}
 
