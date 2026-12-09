@@ -1,5 +1,7 @@
+
 /*=====================================================================
-    ST. THOMAS CHURCH - MAIN JAVASCRIPT
+    ST. THOMAS CHURCH, SANDOR
+    COMPLETE MAIN JAVASCRIPT
 ======================================================================*/
 
 
@@ -7,42 +9,32 @@
     1. DOM READY
 ======================================================================*/
 
-document.addEventListener("DOMContentLoaded", function(){
+document.addEventListener("DOMContentLoaded", function () {
 
-    const header =
-        document.querySelector(".header");
+    const header = document.querySelector(".header");
+    const navbar = document.querySelector(".navbar");
+    const menuBtn = document.querySelector(".menu-btn");
 
-    const navbar =
-        document.querySelector(".navbar");
+    const hero = document.querySelector(".hero");
+    const heroImage = document.querySelector(".hero-image");
+    const schedule = document.querySelector(".schedule");
 
-    const menuBtn =
-        document.querySelector(".menu-btn");
-
-    const hero =
-        document.querySelector(".hero");
-
-    const heroImage =
-        document.querySelector(".hero-image");
-
-    const schedule =
-        document.querySelector(".schedule");
+    const preloader = document.querySelector(".preloader");
 
 
     /*=================================================================
-        2. FORCE MOBILE MENU CLOSED
+        2. MOBILE MENU
     =================================================================*/
 
-    function closeMobileMenu(){
+    function closeMobileMenu() {
 
         document.body.classList.remove("menu-open");
 
-        if(navbar){
-
+        if (navbar) {
             navbar.classList.remove("active");
-
         }
 
-        if(menuBtn){
+        if (menuBtn) {
 
             menuBtn.classList.remove("open");
 
@@ -51,20 +43,12 @@ document.addEventListener("DOMContentLoaded", function(){
                 "false"
             );
 
+            const icon = menuBtn.querySelector("i");
 
-            const icon =
-                menuBtn.querySelector("i");
+            if (icon) {
 
-
-            if(icon){
-
-                icon.classList.remove(
-                    "fa-xmark"
-                );
-
-                icon.classList.add(
-                    "fa-bars"
-                );
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
 
             }
 
@@ -73,56 +57,139 @@ document.addEventListener("DOMContentLoaded", function(){
     }
 
 
+    function openMobileMenu() {
+
+        document.body.classList.add("menu-open");
+
+        if (navbar) {
+            navbar.classList.add("active");
+        }
+
+        if (menuBtn) {
+
+            menuBtn.classList.add("open");
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+            const icon = menuBtn.querySelector("i");
+
+            if (icon) {
+
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+
+            }
+
+        }
+
+    }
+
+
+    // Always start with the menu closed.
+
     closeMobileMenu();
+
+
+    if (menuBtn && navbar) {
+
+        menuBtn.addEventListener("click", function () {
+
+            const isOpen =
+                document.body.classList.contains("menu-open");
+
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+
+        });
+
+    }
+
+
+    // Close menu after clicking a navigation link.
+
+    if (navbar) {
+
+        navbar.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                closeMobileMenu();
+
+            });
+
+        });
+
+    }
+
+
+    // Close menu when clicking outside it.
+
+    document.addEventListener("click", function (event) {
+
+        if (!navbar || !menuBtn) {
+            return;
+        }
+
+        const clickedInsideMenu =
+            navbar.contains(event.target);
+
+        const clickedMenuButton =
+            menuBtn.contains(event.target);
+
+        if (
+            !clickedInsideMenu &&
+            !clickedMenuButton &&
+            document.body.classList.contains("menu-open")
+        ) {
+
+            closeMobileMenu();
+
+        }
+
+    });
 
 
     /*=================================================================
         3. HEADER SCROLL BEHAVIOUR
     =================================================================*/
 
-    function handleHeaderScroll(){
+    function handleHeaderScroll() {
 
-        if(!header || !hero){
-
+        if (!header || !hero) {
             return;
-
         }
-
 
         const heroBottom =
-            hero.offsetTop +
-            hero.offsetHeight;
+            hero.offsetTop + hero.offsetHeight;
 
+        // Header scroll state.
 
-        if(window.scrollY > 50){
+        if (window.scrollY > 50) {
 
-            header.classList.add(
-                "scrolled"
-            );
+            header.classList.add("scrolled");
 
-        }else{
+        } else {
 
-            header.classList.remove(
-                "scrolled"
-            );
+            header.classList.remove("scrolled");
 
         }
 
 
-        if(
-            window.scrollY >=
-            heroBottom - 80
-        ){
+        // Hide desktop navigation after leaving the homepage.
 
-            header.classList.add(
-                "nav-hidden"
-            );
+        if (window.scrollY >= heroBottom - 80) {
 
-        }else{
+            header.classList.add("nav-hidden");
 
-            header.classList.remove(
-                "nav-hidden"
-            );
+        } else {
+
+            header.classList.remove("nav-hidden");
 
         }
 
@@ -130,58 +197,40 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /*=================================================================
-        4. HERO → MASS TIMINGS TRANSITION
+        4. HERO IMAGE TRANSITION
     =================================================================*/
 
-    function handleHeroTransition(){
+    function handleHeroTransition() {
 
-        if(!hero || !schedule){
-
+        if (!hero || !schedule) {
             return;
-
         }
 
+        const scrollPosition = window.scrollY;
 
-        const scrollPosition =
-            window.scrollY;
-
-
-        const heroHeight =
-            hero.offsetHeight;
-
+        const heroHeight = hero.offsetHeight;
 
         const transitionStart =
             heroHeight * 0.55;
 
-
         const transitionDistance =
             heroHeight * 0.45;
 
-
         let progress =
-            (
-                scrollPosition -
-                transitionStart
-            ) /
+            (scrollPosition - transitionStart) /
             transitionDistance;
 
-
-        progress =
-            Math.max(
-                0,
-                Math.min(
-                    1,
-                    progress
-                )
-            );
+        progress = Math.max(
+            0,
+            Math.min(1, progress)
+        );
 
 
-        if(heroImage){
+        // Gradually zoom the Hero GIF.
 
-            const zoom =
-                1 +
-                (progress * 0.07);
+        if (heroImage) {
 
+            const zoom = 1 + (progress * 0.07);
 
             heroImage.style.transform =
                 `scale(${zoom})`;
@@ -189,19 +238,13 @@ document.addEventListener("DOMContentLoaded", function(){
         }
 
 
-        /*
-        Only manipulate the desktop schedule background.
+        // Desktop Mass Timings background transition.
+        // Mobile background remains controlled by CSS.
 
-        Mobile uses ::before so its separate image is
-        not overwritten.
-        */
-
-        if(window.innerWidth > 900){
+        if (window.innerWidth > 900) {
 
             const backgroundPosition =
-                50 -
-                (progress * 3);
-
+                50 - (progress * 3);
 
             schedule.style.backgroundPosition =
                 `center ${backgroundPosition}%`;
@@ -215,83 +258,50 @@ document.addEventListener("DOMContentLoaded", function(){
         5. ACTIVE NAVIGATION
     =================================================================*/
 
-    const sections =
-        document.querySelectorAll(
-            "section[id]"
-        );
-
+    const sections = document.querySelectorAll("section[id]");
 
     const navigationLinks =
-        document.querySelectorAll(
-            ".navbar a"
-        );
+        document.querySelectorAll(".navbar a");
 
 
-    function updateActiveNavigation(){
+    function updateActiveNavigation() {
 
         let currentSection = "";
 
+        sections.forEach(function (section) {
 
-        sections.forEach(
-            function(section){
+            const sectionTop =
+                section.offsetTop - 150;
 
-                const sectionTop =
-                    section.offsetTop -
-                    150;
+            const sectionBottom =
+                sectionTop + section.offsetHeight;
 
+            if (
+                window.scrollY >= sectionTop &&
+                window.scrollY < sectionBottom
+            ) {
 
-                const sectionBottom =
-                    sectionTop +
-                    section.offsetHeight;
-
-
-                if(
-                    window.scrollY >=
-                    sectionTop &&
-
-                    window.scrollY <
-                    sectionBottom
-                ){
-
-                    currentSection =
-                        section.getAttribute(
-                            "id"
-                        );
-
-                }
+                currentSection =
+                    section.getAttribute("id");
 
             }
-        );
+
+        });
 
 
-        navigationLinks.forEach(
-            function(link){
+        navigationLinks.forEach(function (link) {
 
-                link.classList.remove(
-                    "current"
-                );
+            link.classList.remove("current");
 
+            const href = link.getAttribute("href");
 
-                const href =
-                    link.getAttribute(
-                        "href"
-                    );
+            if (href === "#" + currentSection) {
 
-
-                if(
-                    href ===
-                    "#" +
-                    currentSection
-                ){
-
-                    link.classList.add(
-                        "current"
-                    );
-
-                }
+                link.classList.add("current");
 
             }
-        );
+
+        });
 
     }
 
@@ -300,7 +310,7 @@ document.addEventListener("DOMContentLoaded", function(){
         6. COMBINED SCROLL HANDLER
     =================================================================*/
 
-    function handleScroll(){
+    function handleScroll() {
 
         handleHeaderScroll();
 
@@ -314,521 +324,333 @@ document.addEventListener("DOMContentLoaded", function(){
     window.addEventListener(
         "scroll",
         handleScroll,
-        {
-            passive:true
-        }
+        { passive: true }
     );
-
 
     handleScroll();
 
 
     /*=================================================================
-        7. MOBILE MENU TOGGLE
+        7. SMOOTH ANCHOR SCROLLING
     =================================================================*/
 
-    if(menuBtn && navbar){
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 
-        menuBtn.addEventListener(
-            "click",
-            function(){
+        link.addEventListener("click", function (event) {
 
-                const isOpen =
-                    document.body.classList.toggle(
-                        "menu-open"
-                    );
+            const targetId =
+                this.getAttribute("href");
 
-
-                navbar.classList.toggle(
-                    "active",
-                    isOpen
-                );
-
-
-                menuBtn.classList.toggle(
-                    "open",
-                    isOpen
-                );
-
-
-                menuBtn.setAttribute(
-                    "aria-expanded",
-                    isOpen
-                        ? "true"
-                        : "false"
-                );
-
-
-                const icon =
-                    menuBtn.querySelector("i");
-
-
-                if(icon){
-
-                    if(isOpen){
-
-                        icon.classList.remove(
-                            "fa-bars"
-                        );
-
-                        icon.classList.add(
-                            "fa-xmark"
-                        );
-
-                    }else{
-
-                        icon.classList.remove(
-                            "fa-xmark"
-                        );
-
-                        icon.classList.add(
-                            "fa-bars"
-                        );
-
-                    }
-
-                }
-
+            if (!targetId || targetId === "#") {
+                return;
             }
-        );
 
-    }
+            const target =
+                document.querySelector(targetId);
+
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+
+            closeMobileMenu();
+
+            target.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        });
+
+    });
 
 
     /*=================================================================
-        8. CLOSE MENU AFTER NAVIGATION CLICK
+        8. PRELOADER
     =================================================================*/
 
-    if(navbar){
+    window.addEventListener("load", function () {
 
-        navbar
-            .querySelectorAll("a")
-            .forEach(
-                function(link){
+        if (preloader) {
 
-                    link.addEventListener(
-                        "click",
-                        function(){
-
-                            closeMobileMenu();
-
-                        }
-                    );
-
-                }
-            );
-
-    }
-
-
-    /*=================================================================
-        9. SMOOTH ANCHOR SCROLLING
-    =================================================================*/
-
-    document
-        .querySelectorAll(
-            'a[href^="#"]'
-        )
-        .forEach(
-            function(link){
-
-                link.addEventListener(
-                    "click",
-                    function(event){
-
-                        const targetId =
-                            this.getAttribute(
-                                "href"
-                            );
-
-
-                        if(
-                            !targetId ||
-                            targetId === "#"
-                        ){
-
-                            return;
-
-                        }
-
-
-                        const target =
-                            document.querySelector(
-                                targetId
-                            );
-
-
-                        if(!target){
-
-                            return;
-
-                        }
-
-
-                        event.preventDefault();
-
-
-                        target.scrollIntoView({
-
-                            behavior:"smooth",
-
-                            block:"start"
-
-                        });
-
-                    }
-                );
-
-            }
-        );
-
-
-    /*=================================================================
-        10. PRELOADER
-    =================================================================*/
-
-    const preloader =
-        document.querySelector(
-            ".preloader"
-        );
-
-
-    window.addEventListener(
-        "load",
-        function(){
-
-            if(preloader){
-
-                preloader.classList.add(
-                    "loaded"
-                );
-
-            }
+            preloader.classList.add("loaded");
 
         }
-    );
+
+    });
 
 
     /*=================================================================
-        11. RESIZE HANDLING
+        9. RESIZE HANDLING
     =================================================================*/
 
-    window.addEventListener(
-        "resize",
-        function(){
+    window.addEventListener("resize", function () {
 
-            handleHeaderScroll();
+        handleHeaderScroll();
 
-            handleHeroTransition();
+        handleHeroTransition();
 
-            updateActiveNavigation();
+        updateActiveNavigation();
 
 
-            /*
-            Keep mobile menu closed when
-            switching back to desktop.
-            */
+        // Close mobile menu when returning to desktop.
 
-            if(window.innerWidth > 900){
-
-                closeMobileMenu();
-
-            }
-
-        }
-    );
-
-
-    /*=================================================================
-        12. KEEP MENU CLOSED ON PAGE RESTORE
-    =================================================================*/
-
-    window.addEventListener(
-        "pageshow",
-        function(){
+        if (window.innerWidth > 900) {
 
             closeMobileMenu();
 
         }
-    );
+
+    });
+
+
+    /*=================================================================
+        10. PAGE RESTORE
+    =================================================================*/
+
+    window.addEventListener("pageshow", function () {
+
+        closeMobileMenu();
+
+        handleScroll();
+
+    });
 
 });
 
 
 /*=====================================================================
-    13. ONE-SECTION-AT-A-TIME DESKTOP SCROLL
+    11. ONE-SECTION-AT-A-TIME DESKTOP SCROLL
 
     Desktop mouse/trackpad only.
-    Mobile touch scrolling is NOT intercepted.
+    Mobile touch scrolling is not intercepted.
 ======================================================================*/
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function(){
-
-        const pageSections = [
-
-            document.querySelector(
-                ".hero"
-            ),
-
-            document.querySelector(
-                ".schedule"
-            ),
-
-            document.querySelector(
-                ".about"
-            ),
-
-            document.querySelector(
-                ".gallery"
-            ),
-
-            document.querySelector(
-                ".reviews"
-            ),
-
-            document.querySelector(
-                ".suvarta"
-            ),
-
-            document.querySelector(
-                ".contact"
-            )
-
-        ].filter(Boolean);
+document.addEventListener("DOMContentLoaded", function () {
 
 
-        if(!pageSections.length){
+    /*-----------------------------------------------------------------
+        PAGE SECTIONS
+    -----------------------------------------------------------------*/
+
+    const pageSections = [
+
+        document.querySelector(".hero"),
+
+        document.querySelector(".schedule"),
+
+        document.querySelector(".about"),
+
+        document.querySelector(".gallery"),
+
+        document.querySelector(".reviews"),
+
+        document.querySelector(".suvarta"),
+
+        document.querySelector(".contact"),
+
+        document.querySelector(".footer")
+
+    ].filter(Boolean);
+
+
+    if (!pageSections.length) {
+        return;
+    }
+
+
+    let currentSection = 0;
+
+    let isScrolling = false;
+
+
+    /*-----------------------------------------------------------------
+        FIND CURRENT SECTION
+    -----------------------------------------------------------------*/
+
+    function updateCurrentSection() {
+
+        const position =
+            window.scrollY + (window.innerHeight * 0.5);
+
+        pageSections.forEach(function (section, index) {
+
+            const top = section.offsetTop;
+
+            const bottom =
+                top + section.offsetHeight;
+
+            if (
+                position >= top &&
+                position < bottom
+            ) {
+
+                currentSection = index;
+
+            }
+
+        });
+
+    }
+
+
+    /*-----------------------------------------------------------------
+        MOVE TO SECTION
+    -----------------------------------------------------------------*/
+
+    function goToSection(index) {
+
+        if (
+            index < 0 ||
+            index >= pageSections.length
+        ) {
 
             return;
 
         }
 
+        if (
+            isScrolling ||
+            index === currentSection
+        ) {
 
-        let currentSection = 0;
-
-        let isScrolling = false;
-
-
-        /*-------------------------------------------------------------
-            FIND CURRENT SECTION
-        -------------------------------------------------------------*/
-
-        function updateCurrentSection(){
-
-            const position =
-                window.scrollY +
-                (
-                    window.innerHeight *
-                    0.5
-                );
-
-
-            pageSections.forEach(
-                function(
-                    section,
-                    index
-                ){
-
-                    const top =
-                        section.offsetTop;
-
-
-                    const bottom =
-                        top +
-                        section.offsetHeight;
-
-
-                    if(
-                        position >= top &&
-                        position < bottom
-                    ){
-
-                        currentSection =
-                            index;
-
-                    }
-
-                }
-            );
+            return;
 
         }
 
+        currentSection = index;
 
-        /*-------------------------------------------------------------
-            MOVE TO SECTION
-        -------------------------------------------------------------*/
+        isScrolling = true;
 
-        function goToSection(index){
 
-            if(index < 0){
+        pageSections[currentSection].scrollIntoView({
 
-                index = 0;
+            behavior: "smooth",
 
+            block: "start"
+
+        });
+
+
+        setTimeout(function () {
+
+            isScrolling = false;
+
+            updateCurrentSection();
+
+        }, 1000);
+
+    }
+
+
+    /*-----------------------------------------------------------------
+        DESKTOP WHEEL SCROLL
+    -----------------------------------------------------------------*/
+
+    window.addEventListener(
+        "wheel",
+        function (event) {
+
+            const desktopPointer =
+                window.matchMedia(
+                    "(hover: hover) and (pointer: fine)"
+                ).matches;
+
+
+            // Do not interfere with mobile/touch devices.
+
+            if (!desktopPointer) {
+                return;
             }
 
 
-            if(
-                index >=
-                pageSections.length
-            ){
-
-                index =
-                    pageSections.length -
-                    1;
-
+            if (Math.abs(event.deltaY) < 20) {
+                return;
             }
 
 
-            if(
-                isScrolling ||
-                index === currentSection
-            ){
+            if (isScrolling) {
+
+                event.preventDefault();
 
                 return;
 
             }
 
 
-            currentSection =
-                index;
+            updateCurrentSection();
+
+            const nextIndex =
+                event.deltaY > 0
+                    ? currentSection + 1
+                    : currentSection - 1;
 
 
-            isScrolling = true;
+            /*
+                At the beginning or end of the page,
+                allow normal browser scrolling.
+
+                This also ensures that the footer
+                remains accessible.
+            */
+
+            if (
+                nextIndex < 0 ||
+                nextIndex >= pageSections.length
+            ) {
+
+                return;
+
+            }
 
 
-            pageSections[
-                currentSection
-            ].scrollIntoView({
+            event.preventDefault();
 
-                behavior:"smooth",
+            goToSection(nextIndex);
 
-                block:"start"
-
-            });
-
-
-            setTimeout(
-                function(){
-
-                    isScrolling = false;
-
-                    updateCurrentSection();
-
-                },
-                900
-            );
-
+        },
+        {
+            passive: false
         }
+    );
 
 
-        /*-------------------------------------------------------------
-            DESKTOP WHEEL SCROLL
-        -------------------------------------------------------------*/
+    /*-----------------------------------------------------------------
+        NORMAL SCROLL SYNCHRONIZATION
+    -----------------------------------------------------------------*/
 
-        window.addEventListener(
-            "wheel",
-            function(event){
+    window.addEventListener(
+        "scroll",
+        function () {
 
-                const desktopPointer =
-                    window.matchMedia(
-                        "(hover: hover) and (pointer: fine)"
-                    ).matches;
-
-
-                /*
-                Do nothing on mobile/touch devices.
-                */
-
-                if(!desktopPointer){
-
-                    return;
-
-                }
-
-
-                if(
-                    Math.abs(
-                        event.deltaY
-                    ) < 20
-                ){
-
-                    return;
-
-                }
-
-
-                event.preventDefault();
-
-
-                if(isScrolling){
-
-                    return;
-
-                }
-
-
-                updateCurrentSection();
-
-
-                if(event.deltaY > 0){
-
-                    goToSection(
-                        currentSection + 1
-                    );
-
-                }else{
-
-                    goToSection(
-                        currentSection - 1
-                    );
-
-                }
-
-            },
-            {
-                passive:false
-            }
-        );
-
-
-        /*-------------------------------------------------------------
-            NORMAL SCROLL SYNCHRONIZATION
-        -------------------------------------------------------------*/
-
-        window.addEventListener(
-            "scroll",
-            function(){
-
-                if(!isScrolling){
-
-                    updateCurrentSection();
-
-                }
-
-            },
-            {
-                passive:true
-            }
-        );
-
-
-        /*-------------------------------------------------------------
-            RESIZE
-        -------------------------------------------------------------*/
-
-        window.addEventListener(
-            "resize",
-            function(){
+            if (!isScrolling) {
 
                 updateCurrentSection();
 
             }
-        );
 
+        },
+        {
+            passive: true
+        }
+    );
+
+
+    /*-----------------------------------------------------------------
+        RESIZE
+    -----------------------------------------------------------------*/
+
+    window.addEventListener("resize", function () {
 
         updateCurrentSection();
 
-    }
-);
+    });
+
+
+    updateCurrentSection();
+
+});
