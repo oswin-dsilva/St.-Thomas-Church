@@ -254,38 +254,135 @@ p{line-height:1.8;}
 
 /* SUVARTA */
 
-.suvarta.section{
-    background:#faf8f4;
-    height:100vh;
-    height:100svh;
-    min-height:100vh;
-    min-height:100svh;
-    padding:clamp(28px,5vh,60px) 0;
-    overflow-y:auto;
-    overflow-x:hidden;
+.suvarta {
+    background: #faf8f4;
+    padding: var(--space-xl) 0;
 }
 
-.suvarta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center;gap:30px;}
+/* SECTION HEADING */
 
-.suvarta-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-md);transition:var(--transition);}
+.suvarta .section-title {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
 
-.suvarta-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
+.suvarta .section-title span {
+    display: block;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
 
-.suvarta-image{width:100%;height:240px;object-fit:cover;object-position:center;display:block;}
+.suvarta .section-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--heading);
+    margin-bottom: 18px;
+}
 
-.suvarta-card-content{padding:25px;}
+/* SUVARTA CARD GRID */
 
-.suvarta-date{font-size:.85rem;color:#777;margin-bottom:10px;}
+.suvarta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+    justify-content: center;
+    gap: 30px;
+}
 
-.suvarta-card h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--heading);margin-bottom:10px;}
+/* SUVARTA CARD */
 
-.suvarta-card p{color:var(--text);margin-bottom:20px;}
+.suvarta-card {
+    width: 100%;
+    max-width: 360px;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
 
-.suvarta-read-more{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:600;transition:var(--transition);}
+.suvarta-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
 
-.suvarta-read-more:hover{color:var(--primary-dark);transform:translateX(4px);}
+/* RECTANGULAR SUVARTA IMAGE */
 
-.suvarta-read-more i{font-size:.8rem;}
+.suvarta-image {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #ffffff;
+}
+
+/* CARD CONTENT */
+
+.suvarta-card-content {
+    padding: 25px;
+}
+
+/* DATE */
+
+.suvarta-date {
+    font-size: 0.85rem;
+    color: #777777;
+    margin-bottom: 10px;
+}
+
+/* CARD TITLE */
+
+.suvarta-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--heading);
+    margin-bottom: 10px;
+}
+
+/* DESCRIPTION */
+
+.suvarta-card p {
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+/* READ MORE LINK */
+
+.suvarta-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.suvarta-read-more:hover {
+    color: var(--primary-dark);
+    transform: translateX(4px);
+}
+
+.suvarta-read-more i {
+    font-size: 0.8rem;
+}
+
+/* =========================================================
+   TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .suvarta-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+    }
+
+}
 
 
 /* CONTACT */
@@ -545,6 +642,39 @@ p{line-height:1.8;}
 
 }
 
+@media (max-width: 768px) {
+
+    .suvarta {
+        padding: 90px 0;
+    }
+
+    .suvarta .section-title {
+        margin-bottom: 40px;
+    }
+
+    .suvarta .section-title h2 {
+        font-size: 2.4rem;
+    }
+
+    .suvarta-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .suvarta-card {
+        max-width: 100%;
+    }
+
+    .suvarta-image {
+        height: 220px;
+        object-fit: contain;
+    }
+
+    .suvarta-card-content {
+        padding: 22px;
+    }
+
+}
 
 /* MOBILE 500 */
 
@@ -604,7 +734,18 @@ p{line-height:1.8;}
     }
 
 }
+@media (max-width: 500px) {
 
+    .suvarta-image {
+        height: 220px;
+        object-fit: contain;
+    }
+
+    .suvarta-card h3 {
+        font-size: 1.6rem;
+    }
+
+}
 
 /* VERY SMALL MOBILE */
 
